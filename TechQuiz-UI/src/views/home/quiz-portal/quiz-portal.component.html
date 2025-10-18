@@ -1,0 +1,64 @@
+<div class="bg-white border-bottom shadow-sm fixed-headerfor_height hide-header-on-start text-center">
+
+  <a class="navbar-brand quiz_Header" href="https://www.ixambee.com/">
+    <img src="/assets/images/logo.png" alt="faster logo">
+  </a>
+
+</div>
+
+<main class="container-fluid main-div">
+  <div class="row">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 p-0 dynamic_height">
+      <div class="instructions_1" id="instructions_1">
+        <h1 class="center-heading">{{questionData.category_name}} Quiz</h1>
+        <div class="questions_answersandsolutions show_before_exam_start instructionforsecondtime">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col daily-quiz_heading quiz_heading_1"><i class="fa fa-clock-o iconset"
+                  aria-hidden="true"></i> 5 mins</div>
+              <div class="col daily-quiz_heading quiz_heading_2"><i class="fa fa-question-circle iconset"
+                  aria-hidden="true"></i>{{questionData.totalQuestion}} Questions</div>
+              <div class="col daily-quiz_heading quiz_heading_3"><i class="fa fa-graduation-cap iconset"
+                  aria-hidden="true"></i>{{questionData.totalmark}} Marks</div>
+
+            </div>
+          </div>
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col">
+
+                <h4><b>Read the following Instruction carefully:</b></h4>
+                <p>The clock will be set at the server. The countdown timer in the top of screen will display the
+                  remaining time available to you for completing the examination. When the timer reaches zero, the
+                  examination will end by itself. You will not be required to end or submit your examination.
+                </p>
+
+                <ul>
+                  <li>This test comprises of multiple-choice questions.</li>
+                  <li>Each question will have only one of the available options as the correct answer.</li>
+                  <li>You are advised not to close the browser window before submitting the test.</li>
+                  <li>In case, if the test does not load completely or becomes unresponsive, click on browser's
+                    refresh button to reload.</li>
+                </ul>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+<nav class="footer ">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="footer-button start-quiz-button">
+        <button type="button" class="btn btn-primary btn-lg btn-block" (click)="quizSubmit()">
+          Start Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

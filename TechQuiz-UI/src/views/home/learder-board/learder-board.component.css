@@ -1,0 +1,184 @@
+.dropdown-menu {
+  position: absolute;
+  margin-left: -60px;
+  margin-top: 13px;
+}
+
+
+.sidebar-heading img,
+.sidebar-heading a {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  /* Vertically center align the content */
+}
+
+.sidebar-heading img {
+  height: 41px;
+  /* Set the height of the logo */
+  width: auto;
+  /* Set width to auto to maintain aspect ratio */
+  margin-right: 5px;
+  /* Optional: Add some space between the logo and text */
+}
+
+.sidebar-heading a {
+  font-weight: bold;
+  /* Set the font weight of the text */
+  /* font-size: 22.1px; */
+  color: #faf4f4;
+  /* Set the font size of the text */
+  /* Optionally set height and width for specific dimensions */
+}
+
+.navbar-light .navbar-nav .nav-link {
+  color: rgb(255 249 249 / 91%);
+}
+
+.signup-logo {
+  width: 19px;
+  height: 30%;
+  margin-right: 7px;
+}
+
+
+#wrapper {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  z-index: 1000;
+  /* Adjust the z-index as needed */
+}
+
+#page-content-wrapper {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 100vh;
+  /* Set max height to prevent content overflow */
+}
+
+
+
+/* User Profile Picture */
+
+.profile-image {
+  width: 40px;
+  /* Set width */
+  height: 40px;
+  /* Set height */
+  border-radius: 50%;
+  /* Make it round */
+}
+
+
+.tab-content>.active {
+  display: block;
+}
+
+.leaderboard-box {
+  /* margin-left: 85px; */
+  width: 83%;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #b9b4b4bd;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem !important;
+}
+
+.this_h2 {
+  font-size: 25px;
+  color: #000000;
+  position: relative;
+  font-weight: 500;
+  margin: -12px 0;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: -1.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.leaderboard-box .width80 .user-name {
+  margin-bottom: 5px;
+  font-size: 18px;
+}
+
+.leaderboard-box .width80 {
+  width: 80%;
+  position: relative;
+  left: 35px;
+}
+
+.leaderboard-box .width80 .progress,
+.leaderboard-box .width80 .progress-bar {
+  border-radius: 50px;
+  width: 80%;
+}
+
+.leaderboard-box .width15 h3 {
+  font-size: 22px;
+  margin-left: 25px;
+}
+
+.col-sm-12 {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-left: 93.5px
+}
+
+.leaderboard-box .width15 p {
+  font-size: 20px;
+  font-weight: 700;
+  position: relative;
+}
+
+p {
+  color: #2b2b2b;
+}
+
+.mt-1 {
+  margin-top: 0.25rem !important;
+}
+
+.progress-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  color: #efefef;
+  text-align: center;
+  white-space: nowrap;
+  background-color: #48c0c2bf;
+  transition: var(--bs-progress-bar-transition);
+}
+
+
+.col-sm-6 {
+  flex: 0 0 auto;
+  width: 1%;
+  margin-left: 400px;
+  margin-bottom: 33px;
+}
+
+
+select.form-control {
+  color: black;
+  /* Change text color to black */
+}
+
+select {
+  word-wrap: normal;
+  border-radius: 4.5px;
+  padding: 2px;
+}

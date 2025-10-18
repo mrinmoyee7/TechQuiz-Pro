@@ -1,0 +1,54 @@
+<div class="bg-white border-bottom shadow-sm fixed-headerfor_height hide-header-on-start text-center"
+  style="position: sticky; top: 0; z-index: 1000;">
+  <a class="navbar-brand quiz_Header" href="https://www.ixambee.com/">
+    <img src="/assets/images/logo.png" alt="faster logo">
+  </a>
+</div>
+
+<div class="container">
+  <div class="questions_answersandsolutions instructionforsecondtime"
+    *ngFor="let question of reviewQuestions; let i = index">
+    <p style="font-size: 18.5px;"><b>Question No.{{ i + 1 }}</b><span class="float-right margin-right"></span></p>
+
+
+    <div class="container question-wrapper col-md-12">
+      <div class="row">
+        <div class="">
+          <div class="singlequestion changequestion" id="{{ question._id }}">
+            <p>{{ question.question_text }}</p>
+          </div>
+          <div class="freez">
+            <div class="overcomedisable">
+            </div>
+            <ul class="test-answers">
+              <li *ngFor="let option of question.options; let i = index"
+                [ngStyle]="getAnswerBorderStyle(option, question)" [ngClass]="getAnswerColorClass(option, question)">
+                <input type="radio" [name]="'question_' + question.question_id" class="dq_option" [value]="i"
+                  [checked]="question.chosen_answer === option" (click)="saveAnswer(i)">
+                {{ option }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="instructions-listing">
+    <button type="button" class="custom-button" (click)="goBackToScore()">Back to Score</button>
+  </div>
+
+</div>
+
+<nav class="footer ">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="footer-button start-quiz-button">
+        <button type="button" class="btn btn-primary btn-lg btn-block" routerLink="/dashboard">
+          Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

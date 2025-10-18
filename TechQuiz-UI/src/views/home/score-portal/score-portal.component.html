@@ -1,0 +1,104 @@
+<div class="bg-white border-bottom shadow-sm fixed-headerfor_height hide-header-on-start text-center">
+
+  <a class="navbar-brand quiz_Header" href="https://www.ixambee.com/">
+    <img src="/assets/images/logo.png" alt="faster logo">
+  </a>
+
+</div>
+
+<main class="container main-div">
+  <div class="rank-container mt-0">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="sectionwise-summary">
+          <h2 style="color: green"></h2>
+          <h2 class="this_h2">Overall Performance Summary</h2>
+          <div class="rank-list">
+            <ul>
+              <li>
+                <div class="ranklist-img purple"><img
+                    src="https://static.ixambee.com/v4/images/performance//attempted.png">
+                </div>
+                <div class="ranklist-text">
+                  <h3>
+                    {{performData.attempted}}</h3>
+                  <h4>Attempted</h4>
+                </div>
+              </li>
+              <li>
+                <div class="ranklist-img yellow"><img
+                    src="https://static.ixambee.com/v4/images/performance//correct.png">
+                </div>
+                <div class="ranklist-text">
+                  <h3>
+                    {{performData.correctAns}}</h3>
+                  <h4>Correct</h4>
+                </div>
+              </li>
+              <li>
+                <div class="ranklist-img green"><img src="https://static.ixambee.com/v4/images/performance//clock.png">
+                </div>
+                <div class="ranklist-text">
+                  <h3>
+                    {{performData.wrongAns}}
+                  </h3>
+                  <h4>Wrong</h4>
+                </div>
+              </li>
+              <li>
+                <div class="ranklist-img light-blue"><img
+                    src="https://static.ixambee.com/v4/images/performance//score-icon.png">
+                </div>
+                <div class="ranklist-text">
+                  <h3>
+                    {{performData.score}}/{{performData.totalScore}}</h3>
+                  <h4>Score</h4>
+                </div>
+              </li>
+              <li>
+                <div class="ranklist-img light-green"><img
+                    src="https://static.ixambee.com/v4/images/performance//accurate 1.png">
+                </div>
+                <div class="ranklist-text">
+                  <h3>{{ (performData.score*100/performData.totalScore).toFixed(2) }}</h3>
+                  <h4>Accuracy(%)</h4>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+
+          <!--table-->
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+  <div class="ranklist-text">
+    <h5>
+      {{ (performData.userRating).toFixed(1) }}/5
+    </h5>
+    <h4>Rating</h4>
+    <div class="star-rating">
+      <span class="star" *ngFor="let star of starsArray; let i = index"
+        [ngClass]="{ 'filled': i < filledStars }">&#9733;</span>
+    </div>
+  </div>
+  <!-- <div class="msg-rating">
+    <h5>{{performData.userRatingMsg}}</h5>
+  </div> -->
+
+
+</main>
+<nav class="footer ">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="footer-button start-quiz-button">
+        <button type="button" class="btn btn-primary btn-lg btn-block" (click)="reviewQuiz()">
+          Review Your Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

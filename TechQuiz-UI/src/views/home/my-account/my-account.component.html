@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <title>My Profile</title>
+  <link rel="icon" type="image/x-icon" />
+  <!-- <link href="/assets/css/styles.css" rel="stylesheet" /> -->
+</head>
+
+<body>
+  <div class="d-flex" id="wrapper">
+    <div class="border-end bg-white" id="sidebar-wrapper">
+      <div class="sidebar-heading border-bottom bg-light">
+        <img src="/assets/images/logo.png" alt="Logo">
+        <a>TechQuiz Pro</a>
+      </div>
+      <div class="list-group list-group-flush">
+        <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/dashboard"><img
+            src="/assets/images/menu.png" alt="Sign Up Logo" class="signup-logo">Dashboard</a>
+        <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/learderboard"><img
+            src="/assets/images/leaderboard.png" alt="Sign Up Logo" class="signup-logo">Learder Board</a>
+        <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/my-account"><img
+            src="/assets/images/user.png" alt="Sign Up Logo" class="signup-logo">My Profile</a>
+        <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/quiz-series"><img
+            src="/assets/images/test.png" alt="Sign Up Logo" class="signup-logo">Quiz Series</a>
+        <!-- <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/mock-test"><img
+            src="/assets/images/exam.png" alt="Sign Up Logo" class="signup-logo">Free Mock Test</a> -->
+        <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/book-content"><img
+            src="/assets/images/books-stack-of-three.png" alt="Sign Up Logo" class="signup-logo">Books & Content</a>
+      </div>
+    </div>
+
+    <div id="page-content-wrapper">
+
+      <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+        <div class="container-fluid">
+          <button class="btn btn-primary" id="sidebarToggle">⇋</button>
+          <p style="margin-left: 10px;font-size: 21px;color: aliceblue;">My Profile</p>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+              <img [src]="profilePic" alt="Logo" class="profile-image">
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button"
+                  (click)="toggleDropdown($event)">
+                  Hi {{userName}}
+                </a>
+                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown"
+                  [ngClass]="{ 'show': isDropdownOpen }">
+                  <a class="dropdown-item" href="/dashboard"><img src="/assets/images/dashboard (3).png"
+                      alt="Sign Up Logo" class="signup-logo">Dashboard</a>
+                  <a class="dropdown-item" href="/my-account"> <img
+                      src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/profile-815786.svg"
+                      alt="Sign Up Logo" class="signup-logo">My Profile</a>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item" (click)="onClickSignOut()" href="/login"><img
+                      src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/logout-e63ddf.svg"
+                      alt="Sign Up Logo" class="signup-logo">Logout</a>
+                </div>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+
+      </nav>
+
+      <div class="row">
+        <div class="col-md-4-0">
+          <div class="card card-user">
+            <div class="image">
+              <img src="assets/img/damir-bosnjak.jpg" alt="...">
+            </div>
+            <div class="card-body">
+              <!-- <div class="author">
+                <a>
+                  <img class="avatar border-gray" src="assets/img/mike.jpg" alt="...">
+                  <h5 class="title">{{profileData.name}}</h5>
+                </a>
+                <p class="description">
+                  {{ profileData.dob ? '@' + calculateAge(profileData.dob) + 'Years' : '@Years'}}
+                </p>
+              </div> -->
+
+
+
+              <div class="author" (mouseover)="showEditOption = true" (mouseleave)="showEditOption = false">
+                <a>
+                  <img class="avatar border-gray" [src]="profileData.profilePic" alt="..." (click)="fileInput.click()">
+                  <h5 class="title">{{profileData.name}}</h5>
+                </a>
+                <p class="description">
+                  {{ profileData.dob ? '@' + calculateAge(profileData.dob) + 'Years' : '@Years'}}
+                </p>
+                <div class="edit-option" *ngIf="showEditOption" (click)="fileInput.click()"></div>
+                <input type="file" #fileInput style="display: none;" (change)="onFileSelected($event)">
+              </div>
+
+              <p class="description text-center">
+                "I Like The Way You Work It
+                <br> No Diggity
+                <br> I Wanna Bag It Up!!"
+              </p>
+            </div>
+          </div>
+
+        </div>
+        <div class="col-md-8-0">
+          <div class="card card-user">
+            <div class="card-header">
+              <h5 class="card-title">Edit Profile</h5>
+            </div>
+            <div class="card-body">
+              <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+
+                <div class="row">
+                  <div class="col-md-5 pr-1">
+                    <div class="form-group">
+                      <label>First Name</label>
+                      <input type="text" class="form-control" placeholder="First Name"
+                        [(ngModel)]="profileData.name.split(' ')[0]" formControlName="firstName">
+                    </div>
+                  </div>
+                  <div class="col-md-5 pr-1">
+                    <div class="form-group">
+                      <label>Last Name</label>
+                      <input type="text" class="form-control" placeholder="Last Name"
+                        [ngModel]="profileData.name.split(' ').slice(1).join(' ')" formControlName="lastName">
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-5 pr-1">
+                    <div class="form-group">
+                      <label>Email address</label>
+                      <input type="email" class="form-control" disabled="" placeholder="Email" formControlName="email"
+                        value="{{profileData.email}}">
+                    </div>
+                  </div>
+                  <div class="col-md-5 pr-1">
+                    <div class="form-group">
+                      <label>Phone number</label>
+                      <input type="text" class="form-control" placeholder="Phone" formControlName="phone"
+                        [(ngModel)]="profileData.phone" pattern="[0-9]{10}">
+                    </div>
+                  </div>
+
+                </div>
+
+
+                <div class="row">
+                  <div class="col-md-5 pr-1">
+                    <div class="form-group">
+                      <label for="exampleInputEmail1">DOB</label>
+                      <input type="date" class="form-control" placeholder="DOB" formControlName="dob"
+                        [(ngModel)]="profileData.dob">
+                    </div>
+
+                  </div>
+                  <div class="col-md-5 pr-1">
+                    <div class="form-group">
+                      <label>City</label>
+                      <input type="text" class="form-control" placeholder="City" formControlName="city"
+                        [(ngModel)]="profileData.city">
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-5 pr-1">
+                    <div class="form-group">
+                      <label>Country</label>
+                      <input type="text" class="form-control" placeholder="Country" [(ngModel)]="profileData.country"
+                        formControlName="country">
+                    </div>
+                  </div>
+                  <div class="col-md-5 pr-1">
+                    <div class="form-group">
+                      <label>Postal Code</label>
+                      <input type="text" class="form-control" placeholder="ZIP Code" formControlName="postalCode"
+                        pattern="[0-9]{6}" [(ngModel)]="profileData.postalCode">
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="update ml-auto mr-auto">
+                    <button type="submit" class="btn btn-primary btn-round">Update Profile</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

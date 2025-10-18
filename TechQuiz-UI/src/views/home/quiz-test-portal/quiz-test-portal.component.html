@@ -1,0 +1,57 @@
+<div class="questions_main">
+  <div class="section_div heading-with-timer">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col daily-quiz_heading time_start" style="text-align: center;">
+          <span class="time_Text">Time</span>
+          <span id="hms_timer_duplicate" class="dq-timer">00:{{ timer }}</span>
+        </div>
+        <div class="col daily-quiz_heading p10">
+          <div class="ques-data">
+            <div class="data">
+              <span>Marks</span>
+              <span class="marks">+ 2</span>
+              <span class="marks marks-negative">-0.5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="singleline">
+
+  <div class="container-fluid after-fix-header" style="margin-top:70px">
+    <div class="row">
+      <div class="col-sm-12 col-md-5 col-lg-5 col-xl-6">
+        <p class="question_list_cehck"><b>Question No: <span>{{ currentQuestionIndex + 1 }}</span>/{{
+            questions.length}}</b></p>
+        <div class="question_div dynamic_height_testing" style="height: 495px;"><br>
+          <p dir="ltr">{{ currentQuestion?.question_text }}</p>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-5 col-lg-6 col-xl-6 options height_of_questio_option_div" style="height: 401.4px;">
+        <ul class="options_url">
+          <li *ngFor="let option of currentQuestion?.options; let i = index">
+            <label>
+              <input type="radio" name="selectedOption" [value]="i" (change)="selectOption(i)"
+                [checked]="selectedOptionIndex === i">
+              {{ option }}
+            </label>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="footer fixed-bottom">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col daily-quiz_heading prev-next" *ngIf="currentQuestionIndex > 0" (click)="prevQuestion()">Prev</div>
+      <div class="col daily-quiz_heading show_question_numbering dn"></div>
+      <div class="col daily-quiz_heading save-next" (click)="nextQuestion()">Next</div>
+      <input type="hidden" id="overall_ques" value="10">
+    </div>
+  </div>
+</nav>

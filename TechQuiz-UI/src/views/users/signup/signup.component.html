@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechQuiz Pro</title>
+  <link rel="stylesheet" href="signup.component.css">
+</head>
+
+<body>
+  <nav>
+    <a href="#">
+      <img src="/assets/images/logo.png" alt="logo">
+      <span>TechQuiz Pro</span>
+    </a>
+  </nav>
+
+  <!-- <div class="form">
+    <h2>Create an account</h2>
+    <form action="#" method="post" (submit)="registerUser()">
+      <input type="text" name="Fullname" [(ngModel)]="user.fullname" placeholder="Full Name" required=" ">
+      <input type="password" name="Password" [(ngModel)]="user.password" placeholder="Password" required=" ">
+      <input type="email" name="Email" [(ngModel)]="user.email" placeholder="Email Address" required=" ">
+      <input type="text" name="Phone" [(ngModel)]="user.phoneNumber" placeholder="Phone Number" required=" ">
+      <input type="submit" value="Register">
+      <button type="submit" value="Register">Register</button>
+    </form>
+
+  </div>
+  <div class="cta"><a href="#">By continuing, you agree to RFC emart's Terms of Use & Privacy Policy</a>
+  </div> -->
+
+
+
+  <div class="form-wrapper">
+    <h2>Sign Up</h2>
+    <form action="#" method="post" (submit)="registerUser()">
+      <div class="form-control">
+        <input type="text" name="Name" [(ngModel)]="user.name" placeholder="Name" required=" ">
+        <label>Name</label>
+      </div>
+      <div class="form-control">
+        <input type="email" name="Email" [(ngModel)]="user.email" placeholder="Email" required=" ">
+        <label>Email</label>
+      </div>
+      <div class="form-control">
+        <input type="password" name="Password" [(ngModel)]="user.password" placeholder="Password" required=" ">
+        <label>Password</label>
+      </div>
+      <div class="form-control">
+        <input type="password" name="Confirm Password" [(ngModel)]="user.confirmPassword" placeholder="Confirm Password"
+          required=" ">
+        <label>Confirm Password</label>
+      </div>
+      <button type="submit" value="Register">Register</button>
+      <!-- <div class="form-help">
+        <div class="remember-me">
+          <input type="checkbox" id="remember-me">
+          <label for="remember-me">Remember me</label>
+        </div>
+        <a routerLink="/forgot-password">Forgot Password?</a>
+      </div> -->
+    </form>
+    <p>Already registered? <a routerLink="/login">Login here</a></p>
+    <small>
+      By continuing, you agree to TechQuiz Pro's Terms of Use & Privacy Policy.
+      <!-- <a href="#">Learn more.</a> -->
+    </small>
+  </div>
+</body>
+
+</html>

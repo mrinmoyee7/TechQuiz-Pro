@@ -1,0 +1,129 @@
+.dropdown-menu {
+  position: absolute;
+  margin-left: -60px;
+  margin-top: 13px;
+}
+
+
+.sidebar-heading img,
+.sidebar-heading a {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  /* Vertically center align the content */
+}
+
+.sidebar-heading img {
+  height: 41px;
+  /* Set the height of the logo */
+  width: auto;
+  /* Set width to auto to maintain aspect ratio */
+  margin-right: 5px;
+  /* Optional: Add some space between the logo and text */
+}
+
+.sidebar-heading a {
+  font-weight: bold;
+  /* Set the font weight of the text */
+  /*  /* font-size: 22.1px; */
+  color: #faf4f4;
+  /* Set the font size of the text */
+  /* Optionally set height and width for specific dimensions */
+}
+
+.navbar-light .navbar-nav .nav-link {
+  color: rgb(255 249 249 / 91%);
+}
+
+.signup-logo {
+  width: 19px;
+  height: 30%;
+  margin-right: 7px;
+}
+
+
+#wrapper {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  z-index: 1000;
+  /* Adjust the z-index as needed */
+}
+
+#page-content-wrapper {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 100vh;
+
+  /* Set max height to prevent content overflow */
+}
+
+
+
+/* User Profile Picture */
+
+.profile-image {
+  width: 40px;
+  /* Set width */
+  height: 40px;
+  /* Set height */
+  border-radius: 50%;
+  /* Make it round */
+}
+
+
+
+
+/*Daily Quiz style*/
+
+.online-course-banner nav {
+  margin-top: 10px
+}
+
+p {
+  line-height: 22px;
+  color: #4e4e4e
+}
+
+#stars {
+  min-width: 104px;
+  height: 20px
+}
+
+.container .rating {
+  margin-top: 10px;
+  color: #ffb26b;
+  margin-bottom: -13px !important;
+  width: 100%;
+  min-height: 25px;
+  display: flex
+}
+
+.container h1 {
+  font-size: 22px;
+  color: #18468c !important;
+}
+
+
+
+#myBtn {
+  background: 0 0;
+  color: #1a69dd;
+  cursor: pointer;
+}
+
+.fa-user-check:before {
+  content: "\f4fc";
+}
+
+.mb-3 {
+  margin-bottom: 1rem !important;
+}
+
+.mt-2 {
+  margin-top: 0.5rem !important;
+}
